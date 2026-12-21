@@ -3,28 +3,25 @@
     :description="__('common.meta_description_default')"
     :schema="$schema ?? null"
 >
-    <!-- Compact, Premium Hero Section -->
-    <section class="relative overflow-hidden bg-gradient-to-b from-indigo-50/70 via-white to-slate-50/70 dark:from-slate-900/80 dark:via-slate-950 dark:to-slate-950 border-b border-slate-200/80 dark:border-slate-800 py-8 sm:py-16 lg:py-20">
-        <!-- Subtle Ambient Background Glow -->
-        <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-80 sm:w-[500px] h-80 sm:h-[500px] bg-indigo-200/35 dark:bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
-
+    <!-- Hero Section -->
+    <section class="relative bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 py-8 sm:py-16 lg:py-20">
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <!-- Privacy Badge -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-indigo-100 dark:border-indigo-900/50 shadow-2xs text-indigo-700 dark:text-indigo-400 text-xs font-semibold mb-4 sm:mb-6">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium mb-4 sm:mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                 <span>{{ __('common.badges.privacy_first') }}</span>
             </div>
 
-            <!-- Main Heading with Modern Gradient Accent & Typewriter Animation -->
+            <!-- Main Heading -->
             <h1 
                 x-data="heroTypewriter"
-                class="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight max-w-4xl mx-auto leading-snug sm:leading-tight min-h-[3.25rem] sm:min-h-[4.5rem] lg:min-h-[5.5rem]"
+                class="text-2xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 dark:text-white tracking-tight max-w-4xl mx-auto leading-snug sm:leading-tight min-h-[3.25rem] sm:min-h-[4.5rem] lg:min-h-[5.5rem]"
                 aria-label="{{ $locale === 'bn' ? 'ফ্রি, দ্রুত এবং নিরাপদ অনলাইন টুলস' : 'Free, Fast & Secure Online Tools' }}"
             >
                 <span class="sr-only">{{ $locale === 'bn' ? 'ফ্রি, দ্রুত এবং নিরাপদ অনলাইন টুলস' : 'Free, Fast & Secure Online Tools' }}</span>
                 <span aria-hidden="true">
-                    <span class="inline" x-text="typedPrefix">{{ $locale === 'bn' ? 'ফ্রি, দ্রুত এবং নিরাপদ ' : 'Free, Fast & Secure ' }}</span><span class="bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400 bg-clip-text text-transparent inline"><span x-text="typedSuffix">{{ $locale === 'bn' ? 'অনলাইন টুলস' : 'Online Tools' }}</span></span><span 
-                        class="inline-block w-[3px] sm:w-[4px] h-[0.85em] bg-indigo-600 dark:bg-indigo-400 align-middle ml-1 -mt-1 rounded-xs shadow-xs shadow-indigo-500/50"
+                    <span class="inline" x-text="typedPrefix">{{ $locale === 'bn' ? 'ফ্রি, দ্রুত এবং নিরাপদ ' : 'Free, Fast & Secure ' }}</span><span class="text-indigo-600 dark:text-indigo-400 inline"><span x-text="typedSuffix">{{ $locale === 'bn' ? 'অনলাইন টুলস' : 'Online Tools' }}</span></span><span 
+                        class="inline-block w-[2px] sm:w-[3px] h-[0.85em] bg-indigo-600 dark:bg-indigo-400 align-middle ml-1 -mt-1"
                         :class="cursorVisible ? 'opacity-100' : 'opacity-0'"
                         style="transition: opacity 0.1s ease;"
                     ></span>
@@ -49,7 +46,7 @@
                     type="button"
                     @click="$dispatch('open-search')"
                     onclick="window.dispatchEvent(new CustomEvent('open-search'))"
-                    class="w-full flex items-center justify-between p-2 sm:p-2.5 text-left bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm hover:bg-white dark:hover:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-500/50 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-600 group cursor-pointer"
+                    class="w-full flex items-center justify-between p-2 sm:p-2.5 text-left bg-white dark:bg-slate-900 hover:bg-slate-50/50 dark:hover:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-600 group cursor-pointer"
                     aria-label="{{ __('common.nav.search_placeholder', ['count' => $formattedCount]) }}"
                 >
                     <span class="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -86,7 +83,7 @@
                         @endphp
                         <a
                             href="{{ route('tools.category', ['locale' => $locale, 'category' => $catKey]) }}"
-                            class="group {{ $isMobileHidden ? 'hidden sm:inline-flex' : 'flex' }} sm:inline-flex items-center justify-between sm:justify-start gap-1.5 sm:gap-2 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-indigo-400 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 shadow-2xs hover:shadow-xs active:scale-95 transition-all min-w-0"
+                            class="group {{ $isMobileHidden ? 'hidden sm:inline-flex' : 'flex' }} sm:inline-flex items-center justify-between sm:justify-start gap-1.5 sm:gap-2 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors min-w-0"
                         >
                             <div 
                                 x-data="categoryTicker()"
@@ -114,7 +111,7 @@
                     @if($remainingCount > 0)
                         <a
                             href="{{ route('tools.index', ['locale' => $locale]) }}"
-                            class="sm:hidden group flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500/15 via-indigo-600/20 to-violet-600/15 dark:from-indigo-950 dark:to-violet-950 border border-indigo-300 dark:border-indigo-700 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 shadow-2xs active:scale-95 transition-all"
+                            class="sm:hidden group flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors"
                             title="{{ $locale === 'bn' ? 'সকল ক্যাটেগরি ও টুলস দেখুন' : 'View all categories and tools' }}"
                         >
                             <span>+{{ $remainingCount }} {{ $locale === 'bn' ? 'আরো' : 'More' }}</span>

@@ -24,7 +24,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">
             <!-- Brand Column -->
             <div class="lg:col-span-2 space-y-4">
-                <a href="{{ route('home', ['locale' => $locale]) }}" class="inline-flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded-lg p-0.5 transition-transform group-hover:scale-[1.02]">
+                <a href="{{ route('home', ['locale' => $locale]) }}" class="inline-flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded-lg p-0.5 transition-opacity hover:opacity-90">
                     <x-logo size="md" />
                 </a>
                 
@@ -42,7 +42,7 @@
 
             <!-- Categories Column -->
             <div>
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-4">
+                <h3 class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-4">
                     {{ __('common.footer.categories_title') }}
                 </h3>
                 <ul class="space-y-2.5 text-sm">
@@ -58,7 +58,7 @@
 
             <!-- Featured Tools Column -->
             <div>
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-4">
+                <h3 class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-4">
                     {{ __('common.nav.tools') }}
                 </h3>
                 <ul class="space-y-2.5 text-sm">
@@ -74,7 +74,7 @@
 
             <!-- Legal & Information Column -->
             <div>
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-4">
+                <h3 class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-4">
                     {{ __('common.footer.legal_title') }}
                 </h3>
                 <ul class="space-y-2.5 text-sm">

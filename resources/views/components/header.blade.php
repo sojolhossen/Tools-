@@ -39,7 +39,7 @@
         <div class="flex items-center justify-between h-16">
             <!-- Brand Logo -->
             <div class="flex items-center gap-8">
-                <a href="{{ route('home', ['locale' => $locale]) }}" class="group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded-lg p-0.5 transition-transform group-hover:scale-[1.02]">
+                <a href="{{ route('home', ['locale' => $locale]) }}" class="group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded-lg p-0.5 transition-opacity hover:opacity-90">
                     <x-logo size="md" />
                 </a>
 

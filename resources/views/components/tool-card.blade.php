@@ -6,26 +6,26 @@
     $locale = app()->getLocale();
 @endphp
 
-<article class="group relative flex flex-col justify-between rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 shadow-2xs hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-500/50 focus-within:ring-2 focus-within:ring-indigo-600 focus-within:ring-offset-2 active:scale-[0.99] transition-all duration-200">
+<article class="group relative flex flex-col justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 hover:border-slate-300 dark:hover:border-slate-700 focus-within:ring-2 focus-within:ring-indigo-600 focus-within:ring-offset-2 transition-colors duration-150">
     <div>
         <div class="flex items-center justify-between gap-2.5 mb-3 sm:mb-4">
-            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white dark:group-hover:bg-indigo-600 dark:group-hover:text-white transition-all shadow-2xs group-hover:shadow-indigo-200">
-                <x-icon :name="$tool->icon" class="w-5 h-5 sm:w-6 sm:h-6" />
+            <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white dark:group-hover:bg-indigo-500 dark:group-hover:text-white transition-colors">
+                <x-icon :name="$tool->icon" class="w-5 h-5" />
             </div>
 
             <div class="flex items-center gap-1.5 flex-wrap justify-end">
-                <span class="inline-flex items-center rounded-full bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-400 capitalize">
+                <span class="inline-flex items-center rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-400 capitalize">
                     {{ __('common.categories.' . $tool->category) }}
                 </span>
                 @if($tool->isPopular)
-                    <span class="inline-flex items-center rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-800/60 px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                    <span class="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/60 px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-amber-700 dark:text-amber-300">
                         {{ __('common.badges.popular') }}
                     </span>
                 @endif
             </div>
         </div>
 
-        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+        <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
             <a href="{{ route('tools.show', ['locale' => $locale, 'slug' => $tool->slug]) }}" class="focus:outline-none">
                 <span class="absolute inset-0" aria-hidden="true"></span>
                 {{ $tool->getName() }}
