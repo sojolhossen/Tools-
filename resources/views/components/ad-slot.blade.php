@@ -24,13 +24,13 @@
 
 @if($globalAdsEnabled)
     <!-- Ad Container: Clean, Policy-Compliant Labeling -->
-    <div class="my-8 sm:my-10 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 text-center relative overflow-hidden transition-all {{ $class }}" role="region" aria-label="Advertisement">
+    <div class="my-8 p-4 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#19191b] text-center relative overflow-hidden {{ $class }}" role="region" aria-label="Advertisement">
         <div class="flex items-center justify-center gap-2 mb-3">
-            <span class="h-px w-8 bg-slate-200 dark:bg-slate-800"></span>
-            <span class="text-[10px] font-bold tracking-widest uppercase text-slate-400 dark:text-slate-500 select-none">
+            <span class="h-px w-6 bg-black/[0.08] dark:bg-white/[0.08]"></span>
+            <span class="font-mono text-[11px] text-[#737373] dark:text-[#85858b] select-none">
                 {{ __('common.ads.label') }}
             </span>
-            <span class="h-px w-8 bg-slate-200 dark:bg-slate-800"></span>
+            <span class="h-px w-6 bg-black/[0.08] dark:bg-white/[0.08]"></span>
         </div>
         <div class="min-h-[100px] flex items-center justify-center overflow-hidden">
             @if($placement && !empty($placement->slot_id) && $placement->provider === 'adsense')
@@ -41,16 +41,10 @@
                      data-ad-format="{{ $placement->format }}"></ins>
             @else
                 <!-- Adsterra Native Banner (4:1 Widget) -->
+                @once
+                    <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/8978f9d4538ebe4052f2e79a6e98249b"></script>
+                @endonce
                 <div id="container-8978f9d4538ebe4052f2e79a6e98249b"></div>
-                <script>
-                    (function() {
-                        var s = document.createElement('script');
-                        s.type = 'text/javascript';
-                        s.src = 'https://pl31920286.profitableratecpmnetwork.com/8978f9d4538ebe4052f2e79a6e98249b/invoke.js';
-                        s.async = true;
-                        document.head.appendChild(s);
-                    })();
-                </script>
             @endif
         </div>
     </div>
