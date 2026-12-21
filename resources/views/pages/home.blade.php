@@ -3,392 +3,424 @@
     :description="__('common.meta_description_default')"
     :schema="$schema ?? null"
 >
-    <!-- Hero Section -->
-    <section class="relative bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 py-8 sm:py-16 lg:py-20">
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <!-- Privacy Badge -->
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium mb-4 sm:mb-6">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                <span>{{ __('common.badges.privacy_first') }}</span>
-            </div>
+    @php
+        $totalToolsCount = $allTools->count();
+        $formattedCount = $locale === 'bn'
+            ? str_replace(['0','1','2','3','4','5','6','7','8','9'], ['০','১','২','৩','৪','৫','৬','৭','৮','৯'], (string) $totalToolsCount)
+            : (string) $totalToolsCount;
+    @endphp
 
-            <!-- Main Heading -->
-            <h1 
-                x-data="heroTypewriter"
-                class="text-2xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 dark:text-white tracking-tight max-w-4xl mx-auto leading-snug sm:leading-tight min-h-[3.25rem] sm:min-h-[4.5rem] lg:min-h-[5.5rem]"
-                aria-label="{{ $locale === 'bn' ? 'ফ্রি, দ্রুত এবং নিরাপদ অনলাইন টুলস' : 'Free, Fast & Secure Online Tools' }}"
-            >
-                <span class="sr-only">{{ $locale === 'bn' ? 'ফ্রি, দ্রুত এবং নিরাপদ অনলাইন টুলস' : 'Free, Fast & Secure Online Tools' }}</span>
-                <span aria-hidden="true">
-                    <span class="inline" x-text="typedPrefix">{{ $locale === 'bn' ? 'ফ্রি, দ্রুত এবং নিরাপদ ' : 'Free, Fast & Secure ' }}</span><span class="text-indigo-600 dark:text-indigo-400 inline"><span x-text="typedSuffix">{{ $locale === 'bn' ? 'অনলাইন টুলস' : 'Online Tools' }}</span></span><span 
-                        class="inline-block w-[2px] sm:w-[3px] h-[0.85em] bg-indigo-600 dark:bg-indigo-400 align-middle ml-1 -mt-1"
-                        :class="cursorVisible ? 'opacity-100' : 'opacity-0'"
-                        style="transition: opacity 0.1s ease;"
-                    ></span>
-                </span>
-            </h1>
+    <!-- Asymmetric Split Hero -->
+    <section class="border-b border-black/[0.08] dark:border-white/[0.08] bg-[#fafafa] dark:bg-[#141415]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Column: Copy & Search Trigger -->
+                <div class="lg:col-span-6 tz-enter">
+                    <div class="inline-flex items-center gap-2 text-[12px] font-mono text-[#525252] dark:text-[#a1a1a6] mb-5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#16a34a] dark:bg-[#4cc38a]"></span>
+                        <span class="tabular-nums">{{ $formattedCount }}+ {{ $locale === 'bn' ? 'ব্রাউজার ইউটিলিটি · কোনো অ্যাকাউন্ট ছাড়াই' : 'browser utilities · local execution' }}</span>
+                    </div>
 
-            <!-- Value Proposition -->
-            <p class="mt-2.5 sm:mt-4 text-xs sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                {{ __('common.meta_description_default') }}
-            </p>
+                    <h1 class="text-[36px] sm:text-[48px] lg:text-[54px] font-medium text-[#171717] dark:text-[#ededed] tracking-[-0.03em] leading-[1.08] max-w-xl">
+                        {{ $locale === 'bn'
+                            ? 'প্রতিদিনের কাজের ১৪০+ অনলাইন টুল, সরাসরি আপনার ব্রাউজারে'
+                            : '140+ everyday utilities that run directly in your browser' }}
+                    </h1>
 
-            @php
-                $totalToolsCount = $allTools->count();
-                $formattedCount = $locale === 'bn' 
-                    ? str_replace(['0','1','2','3','4','5','6','7','8','9'], ['০','১','২','৩','৪','৫','৬','৭','৮','৯'], (string) $totalToolsCount) 
-                    : (string) $totalToolsCount;
-            @endphp
+                    <p class="mt-5 text-[16px] sm:text-[18px] text-[#525252] dark:text-[#a1a1a6] leading-[1.55] max-w-[34rem]">
+                        {{ $locale === 'bn'
+                            ? 'টেক্সট, কোড, ইমেজ, পিডিএফ এবং কনভার্টার টুলস—কোনো সাইন-আপ বা ফাইল আপলোড ছাড়াই তাৎক্ষণিক ফলাফল পান।'
+                            : 'Format JSON, count words, convert files, and run calculations locally. No account, no uploads, no waiting.' }}
+                    </p>
 
-            <!-- Prominent App-Style Search Box -->
-            <div x-data class="mt-5 sm:mt-8 max-w-xl mx-auto">
-                <button
-                    type="button"
-                    @click="$dispatch('open-search')"
-                    onclick="window.dispatchEvent(new CustomEvent('open-search'))"
-                    class="w-full flex items-center justify-between p-2 sm:p-2.5 text-left bg-white dark:bg-slate-900 hover:bg-slate-50/50 dark:hover:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-600 group cursor-pointer"
-                    aria-label="{{ __('common.nav.search_placeholder', ['count' => $formattedCount]) }}"
-                >
-                    <span class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                            </svg>
-                        </span>
-                        <span class="text-xs sm:text-sm text-slate-400 dark:text-slate-500 font-normal truncate">
-                            {{ __('common.nav.search_placeholder', ['count' => $formattedCount]) }}
-                        </span>
-                    </span>
-                    <span class="hidden sm:inline-flex px-2 py-0.5 text-xs font-mono font-medium bg-slate-50 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700 text-slate-400">Ctrl K</span>
-                    <span class="sm:hidden px-2.5 py-1 text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 rounded-lg shrink-0">
-                        {{ __('common.actions.search') }}
-                    </span>
-                </button>
-            </div>
-
-            <!-- Category Chips: Balanced 2-Column Grid on Mobile, Wrapped Flex on Desktop -->
-            <div class="mt-5 sm:mt-8">
-                <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-2.5 max-w-4xl mx-auto py-1">
-                    @php
-                        $mobileLimit = 9;
-                        $totalCategories = count($categories);
-                        $remainingCount = max(0, $totalCategories - $mobileLimit);
-                        $catIndex = 0;
-                    @endphp
-                    @foreach($categories as $catKey => $catData)
-                        @php
-                            $catCount = $allTools->where('category', $catKey)->count();
-                            $isMobileHidden = $catIndex >= $mobileLimit;
-                            $catIndex++;
-                        @endphp
-                        <a
-                            href="{{ route('tools.category', ['locale' => $locale, 'category' => $catKey]) }}"
-                            class="group {{ $isMobileHidden ? 'hidden sm:inline-flex' : 'flex' }} sm:inline-flex items-center justify-between sm:justify-start gap-1.5 sm:gap-2 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors min-w-0"
+                    <!-- Command Search Trigger -->
+                    <div x-data class="mt-8 max-w-md">
+                        <button
+                            type="button"
+                            @click="$dispatch('open-search')"
+                            onclick="window.dispatchEvent(new CustomEvent('open-search'))"
+                            class="w-full h-12 px-3.5 flex items-center justify-between gap-3 rounded-[10px] bg-white dark:bg-[#19191b] border border-black/[0.12] dark:border-white/[0.12] hover:border-black/[0.24] dark:hover:border-white/[0.24] text-left transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer"
+                            aria-label="{{ __('common.nav.search_placeholder', ['count' => $formattedCount]) }}"
                         >
-                            <div 
-                                x-data="categoryTicker()"
-                                @mouseenter="isHovered = true"
-                                @mouseleave="isHovered = false"
-                                @touchstart.passive="isHovered = true"
-                                @touchend.passive="setTimeout(() => isHovered = false, 1500)"
-                                class="flex items-center gap-1.5 min-w-0 flex-1 overflow-hidden"
-                            >
-                                <x-icon :name="$catData['icon']" class="w-3.5 h-3.5 text-indigo-500 shrink-0" />
-                                <div 
-                                    x-ref="ticker"
-                                    class="min-w-0 flex-1 overflow-x-auto no-scrollbar whitespace-nowrap text-left"
-                                    title="{{ __('common.categories.' . $catKey) }}"
-                                >
-                                    <span class="inline-block whitespace-nowrap font-semibold">{{ __('common.categories.' . $catKey) }}</span>
-                                </div>
-                            </div>
-                            <span class="inline-flex items-center justify-center min-w-4.5 h-4.5 px-1.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:bg-indigo-50 dark:group-hover:bg-indigo-950/80 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors shrink-0">
-                                {{ $catCount }}
+                            <span class="flex items-center gap-2.5 min-w-0">
+                                <svg class="w-4 h-4 text-[#737373] dark:text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                                </svg>
+                                <span class="text-[14px] text-[#737373] dark:text-[#85858b] truncate">
+                                    {{ $locale === 'bn' ? $formattedCount . '+ টুলস খুঁজুন' : 'Search ' . $formattedCount . '+ tools' }}
+                                </span>
                             </span>
-                        </a>
-                    @endforeach
+                            <kbd class="tz-kbd shrink-0">Ctrl K</kbd>
+                        </button>
+                    </div>
 
-                    @if($remainingCount > 0)
+                    <!-- Primary & Secondary Actions -->
+                    <div class="mt-6 flex flex-wrap items-center gap-3">
                         <a
                             href="{{ route('tools.index', ['locale' => $locale]) }}"
-                            class="sm:hidden group flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors"
-                            title="{{ $locale === 'bn' ? 'সকল ক্যাটেগরি ও টুলস দেখুন' : 'View all categories and tools' }}"
+                            class="inline-flex items-center justify-center h-11 px-5 rounded-[10px] bg-[#171717] dark:bg-[#ededed] text-white dark:text-[#141415] text-[14px] font-medium hover:opacity-90 transition-opacity duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                         >
-                            <span>+{{ $remainingCount }} {{ $locale === 'bn' ? 'আরো' : 'More' }}</span>
-                            <svg class="w-3.5 h-3.5 text-indigo-500 group-hover:translate-x-0.5 transition-transform shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                            </svg>
+                            {{ __('common.actions.view_all_tools') }}
                         </a>
-                    @endif
+                        <a
+                            href="#categories"
+                            class="inline-flex items-center justify-center h-11 px-5 rounded-[10px] bg-white dark:bg-[#19191b] border border-black/[0.10] dark:border-white/[0.10] text-[#171717] dark:text-[#ededed] text-[14px] font-medium hover:bg-[#f4f4f5] dark:hover:bg-[#232325] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                        >
+                            {{ __('common.nav.categories') }}
+                        </a>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Micro Trust & Platform Highlights Grid -->
-            <div class="mt-6 sm:mt-10 grid grid-cols-3 gap-2 sm:gap-4 max-w-md mx-auto pt-5 sm:pt-6 border-t border-slate-200/60 dark:border-slate-800 text-center">
-                <div class="p-2 sm:p-3 rounded-xl bg-white/70 dark:bg-slate-900/70 border border-slate-200/60 dark:border-slate-800 shadow-2xs">
-                    <div class="text-base sm:text-xl font-black text-indigo-600 dark:text-indigo-400">{{ $formattedCount }}+</div>
-                    <div class="text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">{{ $locale === 'bn' ? 'ফ্রি টুলস' : 'Free Tools' }}</div>
-                </div>
-                <div class="p-2 sm:p-3 rounded-xl bg-white/70 dark:bg-slate-900/70 border border-slate-200/60 dark:border-slate-800 shadow-2xs">
-                    <div class="text-base sm:text-xl font-black text-emerald-600 dark:text-emerald-400">100%</div>
-                    <div class="text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">{{ $locale === 'bn' ? 'ব্রাউজার সেফ' : 'In-Browser' }}</div>
-                </div>
-                <div class="p-2 sm:p-3 rounded-xl bg-white/70 dark:bg-slate-900/70 border border-slate-200/60 dark:border-slate-800 shadow-2xs">
-                    <div class="text-base sm:text-xl font-black text-violet-600 dark:text-violet-400">0$</div>
-                    <div class="text-[10px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">{{ $locale === 'bn' ? 'চিরকাল ফ্রি' : 'Free Forever' }}</div>
+                <!-- Right Column: Interactive Live Workbench Moment -->
+                <div class="lg:col-span-6 tz-enter" style="animation-delay: 60ms;">
+                    <div
+                        x-data="heroWorkbench()"
+                        class="rounded-2xl bg-white dark:bg-[#19191b] border border-black/[0.10] dark:border-white/[0.10] shadow-[0_8px_28px_rgba(0,0,0,0.05)] dark:shadow-none overflow-hidden"
+                    >
+                        <!-- Workbench Top Bar -->
+                        <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-black/[0.08] dark:border-white/[0.08] bg-[#f4f4f5]/60 dark:bg-[#232325]/60">
+                            <div class="flex items-center gap-1" role="tablist" aria-label="Live tool preview">
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    :aria-selected="mode === 'json'"
+                                    @click="setMode('json')"
+                                    class="h-7 px-2.5 rounded-md text-[12px] font-medium transition-colors duration-150 cursor-pointer"
+                                    :class="mode === 'json' ? 'bg-white dark:bg-[#19191b] text-[#171717] dark:text-[#ededed] border border-black/[0.08] dark:border-white/[0.10]' : 'text-[#525252] dark:text-[#a1a1a6] hover:text-[#171717] dark:hover:text-[#ededed]'"
+                                >
+                                    JSON
+                                </button>
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    :aria-selected="mode === 'words'"
+                                    @click="setMode('words')"
+                                    class="h-7 px-2.5 rounded-md text-[12px] font-medium transition-colors duration-150 cursor-pointer"
+                                    :class="mode === 'words' ? 'bg-white dark:bg-[#19191b] text-[#171717] dark:text-[#ededed] border border-black/[0.08] dark:border-white/[0.10]' : 'text-[#525252] dark:text-[#a1a1a6] hover:text-[#171717] dark:hover:text-[#ededed]'"
+                                >
+                                    {{ $locale === 'bn' ? 'শব্দ গণনা' : 'Word count' }}
+                                </button>
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    :aria-selected="mode === 'base64'"
+                                    @click="setMode('base64')"
+                                    class="h-7 px-2.5 rounded-md text-[12px] font-medium transition-colors duration-150 cursor-pointer"
+                                    :class="mode === 'base64' ? 'bg-white dark:bg-[#19191b] text-[#171717] dark:text-[#ededed] border border-black/[0.08] dark:border-white/[0.10]' : 'text-[#525252] dark:text-[#a1a1a6] hover:text-[#171717] dark:hover:text-[#ededed]'"
+                                >
+                                    Base64
+                                </button>
+                            </div>
+
+                            <div class="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#737373] dark:text-[#85858b] tabular-nums">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#16a34a] dark:bg-[#4cc38a]"></span>
+                                <span>local · 0ms</span>
+                            </div>
+                        </div>
+
+                        <!-- Workbench Body -->
+                        <div class="p-4 space-y-3">
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label for="hero-wb-input" class="text-[12px] font-medium text-[#737373] dark:text-[#85858b]">
+                                        {{ $locale === 'bn' ? 'ইনপুট' : 'Input' }}
+                                    </label>
+                                    <span class="font-mono text-[11px] text-[#737373] dark:text-[#85858b] tabular-nums" x-text="input.length + ' chars'"></span>
+                                </div>
+                                <textarea
+                                    id="hero-wb-input"
+                                    x-model="input"
+                                    rows="4"
+                                    spellcheck="false"
+                                    class="w-full rounded-lg bg-[#fafafa] dark:bg-[#141415] border border-black/[0.08] dark:border-white/[0.08] p-3 font-mono text-[12px] leading-relaxed text-[#171717] dark:text-[#ededed] focus:outline-none focus:border-blue-600 dark:focus:border-blue-500 resize-none"
+                                ></textarea>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[12px] font-medium text-[#737373] dark:text-[#85858b]">
+                                        {{ $locale === 'bn' ? 'ফলাফল' : 'Output' }}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        @click="copyOutput()"
+                                        class="text-[12px] font-medium text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                                        x-text="copied ? '{{ $locale === 'bn' ? 'কপি হয়েছে' : 'Copied' }}' : '{{ $locale === 'bn' ? 'কপি করুন' : 'Copy' }}'"
+                                    ></button>
+                                </div>
+
+                                <!-- Output for JSON & Base64 -->
+                                <pre
+                                    x-show="mode !== 'words'"
+                                    class="w-full min-h-[108px] max-h-[156px] overflow-auto rounded-lg bg-[#141415] text-[#ededed] border border-black/[0.08] dark:border-white/[0.08] p-3 font-mono text-[12px] leading-relaxed whitespace-pre-wrap break-all"
+                                    x-text="output"
+                                ></pre>
+
+                                <!-- Output for Word Count -->
+                                <div
+                                    x-show="mode === 'words'"
+                                    x-cloak
+                                    class="grid grid-cols-3 gap-2"
+                                >
+                                    <div class="rounded-lg bg-[#f4f4f5] dark:bg-[#232325] border border-black/[0.06] dark:border-white/[0.08] p-3">
+                                        <div class="text-[11px] text-[#737373] dark:text-[#85858b]">{{ $locale === 'bn' ? 'শব্দ' : 'Words' }}</div>
+                                        <div class="mt-1 font-mono text-[22px] font-medium text-blue-600 dark:text-blue-400 tabular-nums" x-text="wordStats.words"></div>
+                                    </div>
+                                    <div class="rounded-lg bg-[#f4f4f5] dark:bg-[#232325] border border-black/[0.06] dark:border-white/[0.08] p-3">
+                                        <div class="text-[11px] text-[#737373] dark:text-[#85858b]">{{ $locale === 'bn' ? 'অক্ষর' : 'Chars' }}</div>
+                                        <div class="mt-1 font-mono text-[22px] font-medium text-[#171717] dark:text-[#ededed] tabular-nums" x-text="wordStats.chars"></div>
+                                    </div>
+                                    <div class="rounded-lg bg-[#f4f4f5] dark:bg-[#232325] border border-black/[0.06] dark:border-white/[0.08] p-3">
+                                        <div class="text-[11px] text-[#737373] dark:text-[#85858b]">{{ $locale === 'bn' ? 'সময়' : 'Read' }}</div>
+                                        <div class="mt-1 font-mono text-[22px] font-medium text-[#171717] dark:text-[#ededed] tabular-nums" x-text="wordStats.read"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Workbench Footer -->
+                        <div class="px-4 py-2.5 border-t border-black/[0.08] dark:border-white/[0.08] bg-[#fafafa] dark:bg-[#141415] flex items-center justify-between text-[12px] text-[#737373] dark:text-[#85858b]">
+                            <span>{{ $locale === 'bn' ? 'আপনার ডেটা ব্রাউজারেই প্রসেস হয়' : 'Processed locally in browser memory' }}</span>
+                            <a
+                                :href="fullToolUrl"
+                                class="font-medium text-[#171717] dark:text-[#ededed] hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                            >
+                                {{ $locale === 'bn' ? 'পূর্ণ টুল খুলুন →' : 'Open full tool →' }}
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Featured Tools Section -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
-        <div class="flex items-center justify-between gap-2 mb-4 sm:mb-8">
+    <!-- Featured Utilities -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div class="flex items-end justify-between gap-4 mb-6">
             <div>
-                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                    {{ __('common.badges.featured') }}
-                </span>
-                <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-0.5 sm:mt-1">
-                    {{ $locale === 'bn' ? 'নির্বাচিত টুলসমূহ' : 'Featured Utilities' }}
+                <h2 class="text-[24px] sm:text-[28px] font-medium text-[#171717] dark:text-[#ededed] tracking-[-0.02em] leading-tight">
+                    {{ $locale === 'bn' ? 'নির্বাচিত টুলসমূহ' : 'Featured utilities' }}
                 </h2>
+                <p class="mt-1 text-[14px] text-[#525252] dark:text-[#a1a1a6]">
+                    {{ $locale === 'bn' ? 'দ্রুত কাজের জন্য সবচেয়ে কার্যকরী টুলগুলো।' : 'Core tools ready to run immediately with zero setup.' }}
+                </p>
             </div>
             <a
                 href="{{ route('tools.index', ['locale' => $locale]) }}"
-                class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 px-2.5 py-1.5 rounded-lg bg-indigo-50/70 dark:bg-indigo-950/40 hover:bg-indigo-50 dark:hover:bg-indigo-900/50 sm:bg-transparent dark:sm:bg-transparent shrink-0 transition-colors"
+                class="text-[13px] font-medium text-blue-600 dark:text-blue-400 hover:underline shrink-0"
             >
-                <span>{{ __('common.actions.view_all_tools') }}</span>
-                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-                </svg>
+                {{ __('common.actions.view_all_tools') }} →
             </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             @foreach($featuredTools as $tool)
                 <x-tool-card :tool="$tool" />
             @endforeach
         </div>
     </section>
 
-    <!-- Optional Ad Slot (Hero-to-Content transition - Phase 1 disabled) -->
+    <!-- Optional Ad Slot -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <x-ad-slot slot="homepage-mid" />
     </div>
 
-    <!-- Categories Grid Section -->
-    <section class="bg-slate-100/60 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800 py-8 sm:py-12 lg:py-16">
+    <!-- Categories Directory -->
+    <section id="categories" class="border-y border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#19191b] py-12 lg:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
-                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                    {{ __('common.nav.categories') }}
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+                <div>
+                    <h2 class="text-[24px] sm:text-[28px] font-medium text-[#171717] dark:text-[#ededed] tracking-[-0.02em] leading-tight">
+                        {{ $locale === 'bn' ? 'ক্যাটেগরি অনুযায়ী খুঁজুন' : 'Browse by category' }}
+                    </h2>
+                    <p class="mt-1 text-[14px] text-[#525252] dark:text-[#a1a1a6]">
+                        {{ $locale === 'bn' ? 'টেক্সট, ডেভেলপার, ইমেজ, পিডিএফ ও ক্যালকুলেটর টুলস।' : 'Organized across text, developer, media, PDF, and calculation workflows.' }}
+                    </p>
+                </div>
+                <span class="font-mono text-[12px] text-[#737373] dark:text-[#85858b] tabular-nums">
+                    {{ count($categories) }} {{ $locale === 'bn' ? 'টি ক্যাটেগরি' : 'categories' }}
                 </span>
-                <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-0.5 sm:mt-1">
-                    {{ $locale === 'bn' ? 'ক্যাটেগরি অনুযায়ী খুঁজুন' : 'Browse by Category' }}
-                </h2>
-                <p class="mt-1 sm:mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                    {{ $locale === 'bn' ? 'আপনার প্রয়োজনীয় টুল সহজে খুঁজে পেতে ক্যাটেগরি নির্বাচন করুন।' : 'Find the right utility for text analysis, calculation, images, or development.' }}
-                </p>
             </div>
 
-            <!-- Mobile App-Style 2-Column Grid / Desktop 3-Column Grid -->
-            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 @foreach($categories as $catKey => $catData)
                     @php
-                        $catTools = $allTools->filter(fn($t) => $t->category === $catKey);
+                        $catCount = $allTools->filter(fn($t) => $t->category === $catKey)->count();
                     @endphp
                     <a
                         href="{{ route('tools.category', ['locale' => $locale, 'category' => $catKey]) }}"
-                        class="group block p-3.5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-2xs hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-500/50 active:scale-[0.98] transition-all"
+                        class="group flex items-start justify-between gap-4 p-4 rounded-xl bg-[#fafafa] dark:bg-[#141415] border border-black/[0.08] dark:border-white/[0.08] hover:border-black/[0.20] dark:hover:border-white/[0.20] transition-colors duration-150"
                     >
-                        <div class="flex items-center gap-2.5 sm:gap-3 mb-1.5 sm:mb-3">
-                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors shrink-0">
-                                <x-icon :name="$catData['icon']" class="w-4 h-4 sm:w-5 sm:h-5" />
-                            </div>
+                        <div class="flex items-start gap-3 min-w-0">
+                            <span class="w-8 h-8 rounded-lg bg-white dark:bg-[#19191b] border border-black/[0.06] dark:border-white/[0.08] text-[#525252] dark:text-[#a1a1a6] group-hover:text-blue-600 dark:group-hover:text-blue-400 flex items-center justify-center shrink-0 transition-colors duration-150">
+                                <x-icon :name="$catData['icon']" class="w-4 h-4" />
+                            </span>
                             <div class="min-w-0">
-                                <h3 class="text-xs sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
+                                <h3 class="text-[14px] font-medium text-[#171717] dark:text-[#ededed] group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-150 truncate">
                                     {{ __('common.categories.' . $catKey) }}
                                 </h3>
-                                <span class="text-[10px] sm:text-xs text-slate-400 dark:text-slate-500 block">
-                                    {{ $catTools->count() }} {{ $locale === 'bn' ? 'টি টুল' : 'tools' }}
-                                </span>
+                                <p class="mt-0.5 text-[12px] text-[#737373] dark:text-[#85858b] line-clamp-2 leading-relaxed">
+                                    {{ __('common.category_descriptions.' . $catKey) }}
+                                </p>
                             </div>
                         </div>
-                        <p class="hidden sm:block text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                            {{ __('common.category_descriptions.' . $catKey) }}
-                        </p>
+                        <span class="font-mono text-[12px] text-[#737373] dark:text-[#85858b] tabular-nums shrink-0 pt-0.5">
+                            {{ $catCount }}
+                        </span>
                     </a>
                 @endforeach
             </div>
         </div>
     </section>
 
-    <!-- Popular Tools Section -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
-        <div class="mb-5 sm:mb-8">
-            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                {{ __('common.badges.popular') }}
-            </span>
-            <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-0.5 sm:mt-1">
-                {{ $locale === 'bn' ? 'সবচেয়ে বেশি ব্যবহৃত টুলস' : 'Frequently Used Utilities' }}
+    <!-- Frequently Used Utilities -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div class="mb-6">
+            <h2 class="text-[24px] sm:text-[28px] font-medium text-[#171717] dark:text-[#ededed] tracking-[-0.02em] leading-tight">
+                {{ $locale === 'bn' ? 'সবচেয়ে বেশি ব্যবহৃত টুলস' : 'Frequently used utilities' }}
             </h2>
-            <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                {{ $locale === 'bn' ? 'প্রতিদিনের কাজের জন্য সবচেয়ে প্রয়োজনীয় ও কার্যকর টুলসমূহ।' : 'Reliable, instant tools optimized for everyday productivity.' }}
+            <p class="mt-1 text-[14px] text-[#525252] dark:text-[#a1a1a6]">
+                {{ $locale === 'bn' ? 'প্রতিদিনের কাজের জন্য সবচেয়ে প্রয়োজনীয় ও কার্যকর টুলসমূহ।' : 'Reliable, instant tools used across everyday development and writing tasks.' }}
             </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             @foreach($popularTools as $tool)
                 <x-tool-card :tool="$tool" />
             @endforeach
         </div>
     </section>
 
-    <!-- How the Platform Works (Transparent Value & Educational Architecture) -->
-    <section class="bg-white dark:bg-slate-900/40 border-t border-slate-200/80 dark:border-slate-800 py-8 sm:py-12 lg:py-16">
+    <!-- How It Works -->
+    <section class="border-t border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#19191b] py-12 lg:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-12">
-                <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                    {{ $locale === 'bn' ? 'প্ল্যাটফর্মটি কীভাবে কাজ করে?' : 'How Our Platform Works' }}
+            <div class="max-w-2xl mb-8">
+                <h2 class="text-[24px] sm:text-[28px] font-medium text-[#171717] dark:text-[#ededed] tracking-[-0.02em] leading-tight">
+                    {{ $locale === 'bn' ? 'প্ল্যাটফর্মটি যেভাবে কাজ করে' : 'How it runs locally' }}
                 </h2>
-                <p class="mt-1 sm:mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                    {{ $locale === 'bn' ? 'কোনো সফটওয়্যার ইনস্টল বা অ্যাকাউন্ট খোলা ছাড়াই সরাসরি আপনার ব্রাউজারে কাজ করুন।' : 'Clean, browser-based architecture engineered for absolute privacy and zero friction.' }}
+                <p class="mt-1 text-[14px] text-[#525252] dark:text-[#a1a1a6]">
+                    {{ $locale === 'bn' ? 'কোনো সফটওয়্যার ইনস্টল বা অ্যাকাউন্ট খোলা ছাড়াই সরাসরি আপনার ব্রাউজারে কাজ করুন।' : 'Browser-first architecture built for speed and privacy.' }}
                 </p>
             </div>
 
-            <!-- Mobile List Layout / Desktop 3-Column Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-8">
-                <div class="p-4 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-start gap-3.5 sm:block shadow-2xs">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm sm:text-lg shrink-0 sm:mb-4 shadow-sm shadow-indigo-200">
-                        1
-                    </div>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-1 sm:mb-2">
-                            {{ $locale === 'bn' ? '১. কোনো অ্যাকাউন্টের ঝামেলা নেই' : '1. Zero Registration' }}
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            {{ $locale === 'bn' ? 'কোনো সাইন-আপ বা ব্যক্তিগত তথ্যের প্রয়োজন নেই। সরাসরি টুলটি ওপেন করুন।' : 'No signups, credit cards, or passwords. Click on any tool and start working immediately without delays.' }}
-                        </p>
-                    </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-5 rounded-xl bg-[#fafafa] dark:bg-[#141415] border border-black/[0.08] dark:border-white/[0.08]">
+                    <span class="font-mono text-[12px] text-[#737373] dark:text-[#85858b] tabular-nums">01</span>
+                    <h3 class="mt-2 text-[15px] font-medium text-[#171717] dark:text-[#ededed]">
+                        {{ $locale === 'bn' ? 'কোনো অ্যাকাউন্টের প্রয়োজন নেই' : 'No registration' }}
+                    </h3>
+                    <p class="mt-1.5 text-[13px] text-[#525252] dark:text-[#a1a1a6] leading-relaxed">
+                        {{ $locale === 'bn' ? 'কোনো সাইন-আপ বা ব্যক্তিগত তথ্যের প্রয়োজন নেই। সরাসরি টুলটি ওপেন করে কাজ শুরু করুন।' : 'No signups, credit cards, or passwords. Open any tool and start immediately.' }}
+                    </p>
                 </div>
 
-                <div class="p-4 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-start gap-3.5 sm:block shadow-2xs">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm sm:text-lg shrink-0 sm:mb-4 shadow-sm shadow-indigo-200">
-                        2
-                    </div>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-1 sm:mb-2">
-                            {{ $locale === 'bn' ? '২. ১০০% ব্রাউজার প্রসেসিং' : '2. 100% In-Browser' }}
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            {{ $locale === 'bn' ? 'আপনার ফাইল ও লেখার হিসাব আধুনিক জাভাস্ক্রিপ্ট প্রযুক্তিতে ডিভাইসের মেমোরিতেই সম্পন্ন হয়।' : 'Calculations and image modifications run strictly locally in your browser memory using modern web APIs.' }}
-                        </p>
-                    </div>
+                <div class="p-5 rounded-xl bg-[#fafafa] dark:bg-[#141415] border border-black/[0.08] dark:border-white/[0.08]">
+                    <span class="font-mono text-[12px] text-[#737373] dark:text-[#85858b] tabular-nums">02</span>
+                    <h3 class="mt-2 text-[15px] font-medium text-[#171717] dark:text-[#ededed]">
+                        {{ $locale === 'bn' ? 'ব্রাউজারেই প্রসেসিং' : 'In-browser execution' }}
+                    </h3>
+                    <p class="mt-1.5 text-[13px] text-[#525252] dark:text-[#a1a1a6] leading-relaxed">
+                        {{ $locale === 'bn' ? 'আপনার ফাইল ও লেখার হিসাব আধুনিক জাভাস্ক্রিপ্ট প্রযুক্তিতে ডিভাইসের মেমোরিতেই সম্পন্ন হয়।' : 'Calculations, formatting, and image conversions run directly in your browser memory.' }}
+                    </p>
                 </div>
 
-                <div class="p-4 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-start gap-3.5 sm:block shadow-2xs">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm sm:text-lg shrink-0 sm:mb-4 shadow-sm shadow-indigo-200">
-                        3
-                    </div>
-                    <div>
-                        <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-1 sm:mb-2">
-                            {{ $locale === 'bn' ? '৩. ফাইল সুরক্ষার নিশ্চয়তা' : '3. Complete Privacy' }}
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            {{ $locale === 'bn' ? 'আপনার টেক্সট বা ছবি কখনোই কোনো সার্ভারে জমা হয় না। আপনার ডেটা আপনার ডিভাইসেই নিরাপদ।' : 'Because files are not uploaded to a backend server, your confidential data remains completely safe on your device.' }}
-                        </p>
-                    </div>
+                <div class="p-5 rounded-xl bg-[#fafafa] dark:bg-[#141415] border border-black/[0.08] dark:border-white/[0.08]">
+                    <span class="font-mono text-[12px] text-[#737373] dark:text-[#85858b] tabular-nums">03</span>
+                    <h3 class="mt-2 text-[15px] font-medium text-[#171717] dark:text-[#ededed]">
+                        {{ $locale === 'bn' ? 'ডেটা আপনার ডিভাইসেই থাকে' : 'Files stay on your device' }}
+                    </h3>
+                    <p class="mt-1.5 text-[13px] text-[#525252] dark:text-[#a1a1a6] leading-relaxed">
+                        {{ $locale === 'bn' ? 'আপনার টেক্সট বা ছবি কখনোই কোনো সার্ভারে জমা হয় না। আপনার ডেটা আপনার ডিভাইসেই নিরাপদ।' : 'Client-side tools never upload your text or files to a remote server.' }}
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Hero Typewriter Script -->
+    <!-- Interactive Hero Workbench Script -->
     <script>
         (function () {
-            function registerHeroTypewriter() {
+            function registerHeroWorkbench() {
                 if (!window.Alpine) {
-                    document.addEventListener('alpine:init', registerHeroTypewriter, { once: true });
+                    document.addEventListener('alpine:init', registerHeroWorkbench, { once: true });
                     return;
                 }
 
-                window.Alpine.data('heroTypewriter', () => ({
-                    fullPrefix: {!! json_encode($locale === 'bn' ? 'ফ্রি, দ্রুত এবং নিরাপদ ' : 'Free, Fast & Secure ') !!},
-                    words: {!! json_encode($locale === 'bn' 
-                        ? ['অনলাইন টুলস', 'ডেভেলপার টুলস', 'পিডিএফ ও ইমেজ টুলস', 'কনভার্টার ও ক্যালকুলেটর', 'প্রাইভেসি ও ওয়েব টুলস'] 
-                        : ['Online Tools', 'Developer Tools', 'PDF & Image Tools', 'Converters & Calculators', 'Privacy & Web Tools'], JSON_UNESCAPED_UNICODE) !!},
-                    typedPrefix: '',
-                    typedSuffix: '',
-                    wordIndex: 0,
-                    isDeletingSuffix: false,
-                    cursorVisible: true,
-                    cursorTimer: null,
+                const samples = {
+                    json: '{"service":"toolzeno","runtime":"browser","tools":140,"uploads":false}',
+                    words: 'ToolZeno runs 140+ developer, writing, and conversion utilities directly in your browser with zero sign-up.',
+                    base64: 'ToolZeno — local browser utilities'
+                };
 
-                    init() {
-                        // Accessibility: respect reduced motion preferences
-                        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                            this.typedPrefix = this.fullPrefix;
-                            this.typedSuffix = this.words[0];
-                            this.cursorVisible = false;
-                            return;
-                        }
+                const toolUrls = {
+                    json: @json(route('tools.show', ['locale' => $locale, 'slug' => 'json-formatter'])),
+                    words: @json(route('tools.show', ['locale' => $locale, 'slug' => 'word-counter'])),
+                    base64: @json(route('tools.show', ['locale' => $locale, 'slug' => 'base64-encoder-decoder']))
+                };
 
-                        // Blinking cursor
-                        this.cursorTimer = setInterval(() => {
-                            this.cursorVisible = !this.cursorVisible;
-                        }, 500);
+                window.Alpine.data('heroWorkbench', () => ({
+                    mode: 'json',
+                    input: samples.json,
+                    copied: false,
 
-                        // Start typing prefix after brief delay
-                        setTimeout(() => {
-                            this.stepPrefix();
-                        }, 200);
+                    setMode(next) {
+                        this.mode = next;
+                        this.input = samples[next];
+                        this.copied = false;
                     },
 
-                    destroy() {
-                        if (this.cursorTimer) {
-                            clearInterval(this.cursorTimer);
-                        }
+                    get fullToolUrl() {
+                        return toolUrls[this.mode] || toolUrls.json;
                     },
 
-                    stepPrefix() {
-                        if (this.typedPrefix.length < this.fullPrefix.length) {
-                            this.typedPrefix = this.fullPrefix.substring(0, this.typedPrefix.length + 1);
-                            setTimeout(() => this.stepPrefix(), 35);
-                        } else {
-                            setTimeout(() => this.stepSuffix(), 90);
-                        }
-                    },
-
-                    stepSuffix() {
-                        const currentWord = this.words[this.wordIndex];
-
-                        if (this.isDeletingSuffix) {
-                            this.typedSuffix = currentWord.substring(0, this.typedSuffix.length - 1);
-                            if (this.typedSuffix === '') {
-                                this.isDeletingSuffix = false;
-                                this.wordIndex = (this.wordIndex + 1) % this.words.length;
-                                setTimeout(() => this.stepSuffix(), 320);
-                                return;
+                    get output() {
+                        if (this.mode === 'json') {
+                            try {
+                                return JSON.stringify(JSON.parse(this.input), null, 2);
+                            } catch (e) {
+                                return 'Invalid JSON: ' + e.message;
                             }
-                            setTimeout(() => this.stepSuffix(), 40);
-                        } else {
-                            this.typedSuffix = currentWord.substring(0, this.typedSuffix.length + 1);
-                            if (this.typedSuffix === currentWord) {
-                                // First phrase 'Online Tools' pauses 3.2s, subsequent phrases pause 2.2s
-                                const pauseTime = (this.wordIndex === 0) ? 3200 : 2200;
-                                this.isDeletingSuffix = true;
-                                setTimeout(() => this.stepSuffix(), pauseTime);
-                                return;
+                        }
+                        if (this.mode === 'base64') {
+                            try {
+                                return btoa(unescape(encodeURIComponent(this.input)));
+                            } catch (e) {
+                                return 'Encoding error';
                             }
-                            setTimeout(() => this.stepSuffix(), 70);
+                        }
+                        return '';
+                    },
+
+                    get wordStats() {
+                        const trimmed = this.input.trim();
+                        const words = trimmed ? trimmed.split(/\s+/).length : 0;
+                        const chars = this.input.length;
+                        const secs = Math.max(1, Math.ceil((words / 200) * 60));
+                        return {
+                            words,
+                            chars,
+                            read: words === 0 ? '0s' : (secs < 60 ? secs + 's' : Math.ceil(secs / 60) + 'm')
+                        };
+                    },
+
+                    copyOutput() {
+                        const text = this.mode === 'words'
+                            ? `${this.wordStats.words} words, ${this.wordStats.chars} chars`
+                            : this.output;
+                        if (navigator.clipboard && text) {
+                            navigator.clipboard.writeText(text).then(() => {
+                                this.copied = true;
+                                setTimeout(() => { this.copied = false; }, 1400);
+                            });
                         }
                     }
                 }));
             }
 
             if (window.Alpine) {
-                registerHeroTypewriter();
+                registerHeroWorkbench();
             } else {
-                document.addEventListener('alpine:init', registerHeroTypewriter, { once: true });
+                document.addEventListener('alpine:init', registerHeroWorkbench, { once: true });
             }
         })();
     </script>

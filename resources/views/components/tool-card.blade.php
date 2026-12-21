@@ -6,47 +6,46 @@
     $locale = app()->getLocale();
 @endphp
 
-<article class="group relative flex flex-col justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 hover:border-slate-300 dark:hover:border-slate-700 focus-within:ring-2 focus-within:ring-indigo-600 focus-within:ring-offset-2 transition-colors duration-150">
+<article class="group relative flex flex-col justify-between rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#19191b] p-5 hover:border-black/[0.20] dark:hover:border-white/[0.20] focus-within:ring-2 focus-within:ring-blue-600 focus-within:ring-offset-2 transition-colors duration-150">
     <div>
-        <div class="flex items-center justify-between gap-2.5 mb-3 sm:mb-4">
-            <div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white dark:group-hover:bg-indigo-500 dark:group-hover:text-white transition-colors">
-                <x-icon :name="$tool->icon" class="w-5 h-5" />
+        <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="w-9 h-9 rounded-lg bg-[#f4f4f5] dark:bg-[#232325] text-[#525252] dark:text-[#a1a1a6] flex items-center justify-center group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-150 shrink-0">
+                <x-icon :name="$tool->icon" class="w-4 h-4" />
             </div>
 
-            <div class="flex items-center gap-1.5 flex-wrap justify-end">
-                <span class="inline-flex items-center rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-400 capitalize">
-                    {{ __('common.categories.' . $tool->category) }}
-                </span>
+            <div class="flex items-center gap-2 min-w-0">
                 @if($tool->isPopular)
-                    <span class="inline-flex items-center rounded-md bg-amber-50 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/60 px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-amber-700 dark:text-amber-300">
+                    <span class="font-mono text-[11px] text-blue-600 dark:text-blue-400 shrink-0">
                         {{ __('common.badges.popular') }}
                     </span>
+                    <span class="text-[#d4d4d8] dark:text-[#3f3f46]" aria-hidden="true">·</span>
                 @endif
+                <span class="font-mono text-[11px] text-[#737373] dark:text-[#85858b] truncate">
+                    {{ __('common.categories.' . $tool->category) }}
+                </span>
             </div>
         </div>
 
-        <h3 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+        <h3 class="text-[15px] font-medium text-[#171717] dark:text-[#ededed] group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-150 leading-snug">
             <a href="{{ route('tools.show', ['locale' => $locale, 'slug' => $tool->slug]) }}" class="focus:outline-none">
                 <span class="absolute inset-0" aria-hidden="true"></span>
                 {{ $tool->getName() }}
             </a>
         </h3>
 
-        <p class="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+        <p class="mt-1.5 text-[13px] text-[#525252] dark:text-[#a1a1a6] line-clamp-2 leading-relaxed">
             {{ $tool->getDescription() }}
         </p>
     </div>
 
-    <div class="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-indigo-600 dark:text-indigo-400 group-hover:text-indigo-700 dark:group-hover:text-indigo-300">
-        <span class="inline-flex items-center gap-1 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-normal">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+    <div class="mt-5 pt-3 border-t border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between text-[12px]">
+        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#737373] dark:text-[#85858b]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#16a34a] dark:bg-[#4cc38a]"></span>
             {{ __('common.badges.browser_based') }}
         </span>
-        <span class="inline-flex items-center gap-1 font-semibold text-xs">
+        <span class="inline-flex items-center gap-1 font-medium text-[#525252] dark:text-[#a1a1a6] group-hover:text-[#171717] dark:group-hover:text-[#ededed] transition-colors duration-150">
             {{ __('common.actions.try_tool') }}
-            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 transform group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-            </svg>
+            <span aria-hidden="true">→</span>
         </span>
     </div>
 </article>

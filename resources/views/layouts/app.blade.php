@@ -133,14 +133,14 @@
     <meta name="twitter:url" content="{{ $currentUrl }}">
     <meta name="twitter:image" content="{{ asset('android-chrome-512x512.png') }}">
 
-    <!-- Google Fonts: Inter -->
+    <!-- Google Fonts: IBM Plex Sans + Mono + Noto Sans Bengali -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
         [x-cloak] { display: none !important; }
-        body { font-family: 'Inter', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body { font-family: 'IBM Plex Sans', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     </style>
 
     @if(isset($schema) && !empty($schema))
@@ -153,9 +153,9 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="flex flex-col min-h-screen bg-slate-50/70 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-200">
+<body class="flex flex-col min-h-screen bg-[#fafafa] text-[#171717] dark:bg-[#141415] dark:text-[#ededed] antialiased selection:bg-blue-600 selection:text-white transition-colors duration-150">
     <!-- Skip to Content for Accessibility -->
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-indigo-600 focus:text-white focus:rounded-lg focus:shadow-lg focus:outline-none">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#171717] focus:text-white dark:focus:bg-[#ededed] dark:focus:text-[#141415] focus:rounded-lg focus:outline-none">
         {{ __('common.nav.skip_to_content') }}
     </a>
 
