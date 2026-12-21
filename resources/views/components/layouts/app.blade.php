@@ -184,8 +184,8 @@
         {{ $slot }}
     </main>
 
-    <!-- Global Ad Slot (Discreet Footer Banner Placement - Phase 1 disabled) -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Global Ad Slot -->
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <x-ad-slot slot="footer-banner" />
     </div>
 
